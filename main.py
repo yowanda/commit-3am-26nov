@@ -21,6 +21,12 @@ def main() -> None:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY + "\n")
+    # Read-back validation: output must be byte-identical to the
+    # expected line and within the 1-139 character gate.
+    with open(path, "r", encoding="utf-8", newline="\n") as f:
+        written = f.read()
+    assert written == ENTRY + "\n", "entry.txt content mismatch"
+    assert 1 <= len(ENTRY) <= 139, "entry length outside 1-139 gate"
 
 
 if __name__ == "__main__":
